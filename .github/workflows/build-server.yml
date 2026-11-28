@@ -37,6 +37,9 @@ jobs:
             -   name: Check release preparation
                 run: bash .github/scripts/test-prepare-release.sh
 
+            -   name: Check production SSH host verification
+                run: python3 .github/scripts/test-production-host-verification.py
+
             -   name: Prepare server release
                 id: release
                 if: github.ref_type == 'tag'
@@ -271,11 +274,11 @@ jobs:
                     DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
                     DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
                     DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-                    DEPLOY_SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
+                    DEPLOY_SSH_FINGERPRINT: ${{ secrets.DEPLOY_SSH_FINGERPRINT }}
                 run: |
                     set -euo pipefail
 
-                    for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_SSH_KNOWN_HOSTS; do
+                    for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_SSH_FINGERPRINT; do
                         if [[ -z "${!name}" ]]; then
                             echo "::error::Missing required production secret: $name"
                             exit 1
@@ -291,15 +294,37 @@ jobs:
 
                     umask 077
                     ssh_dir="$(mktemp -d)"
-                    trap 'rm -f "$ssh_dir/key" "$ssh_dir/known_hosts" "$ssh_dir/ssh.log"; rmdir "$ssh_dir"' EXIT
+                    trap 'rm -f "$ssh_dir/key" "$ssh_dir/known_hosts" "$ssh_dir/scanned_hosts" "$ssh_dir/candidate_host" "$ssh_dir/ssh.log"; rmdir "$ssh_dir"' EXIT
                     printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key"
-                    printf '%s\n' "$DEPLOY_SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+                    if ! ssh-keyscan -T 15 -- "$DEPLOY_HOST" > "$ssh_dir/scanned_hosts" 2> "$ssh_dir/ssh.log"; then
+                        echo "::error::Production SSH host-key discovery failed."
+                        exit 1
+                    fi
+                    : > "$ssh_dir/known_hosts"
+                    while IFS= read -r host_entry; do
+                        [[ -z "$host_entry" || "$host_entry" == \#* ]] && continue
+                        printf '%s\n' "$host_entry" > "$ssh_dir/candidate_host"
+                        if ! host_fingerprint="$(ssh-keygen -lf "$ssh_dir/candidate_host" -E sha256 2>> "$ssh_dir/ssh.log")"; then
+                            echo "::error::Production SSH host-key verification failed."
+                            exit 1
+                        fi
+                        read -r key_bits fingerprint key_details <<< "$host_fingerprint"
+                        if [[ "$fingerprint" == "$DEPLOY_SSH_FINGERPRINT" ]]; then
+                            printf '%s\n' "$host_entry" >> "$ssh_dir/known_hosts"
+                        fi
+                    done < "$ssh_dir/scanned_hosts"
+                    if [[ ! -s "$ssh_dir/known_hosts" ]]; then
+                        echo "::error::Production SSH host fingerprint does not match the configured fingerprint."
+                        exit 1
+                    fi
                     ssh_options=(
                         -i "$ssh_dir/key"
                         -o BatchMode=yes
                         -o IdentitiesOnly=yes
                         -o StrictHostKeyChecking=yes
                         -o "UserKnownHostsFile=$ssh_dir/known_hosts"
+                        -o GlobalKnownHostsFile=/dev/null
+                        -o UpdateHostKeys=no
                         -o ConnectTimeout=15
                         -o ServerAliveInterval=15
                         -o ServerAliveCountMax=3

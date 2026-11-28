@@ -102,15 +102,18 @@ Add these under each environment's **Environment secrets**:
 | `production` | `DEPLOY_HOST` | Production SSH hostname or IP |
 | `production` | `DEPLOY_USER` | Production SSH deployment account (`deploy` for the documented VM setup) |
 | `production` | `DEPLOY_SSH_KEY` | Dedicated private key for that production account, usable non-interactively |
-| `production` | `DEPLOY_SSH_KNOWN_HOSTS` | Complete OpenSSH `known_hosts` entry matching `DEPLOY_HOST` |
+| `production` | `DEPLOY_SSH_FINGERPRINT` | SHA256 SSH host-key fingerprint, including the `SHA256:` prefix |
 
-`DEPLOY_HOST`, `DEPLOY_USER`, and `DEPLOY_SSH_KEY` use the same names in both environments,
-with separate values selected by the deployment job's environment.
+Both environments use the same four secret names, with separate values selected by the
+deployment job's environment.
 
-`DEPLOY_SSH_FINGERPRINT` is a fingerprint used by both staging SSH actions, not a public-key line
-or a `known_hosts` entry. `DEPLOY_SSH_KNOWN_HOSTS` is a full `known_hosts` entry, not a
-fingerprint. Verify both through a trusted channel. Never reuse staging credentials for
-production, commit secret values, or print them in workflow logs.
+`DEPLOY_SSH_FINGERPRINT` is a fingerprint, not a public-key line or a `known_hosts` entry.
+Staging's SSH actions verify it directly. Production discovers the host's public keys and
+adds only keys whose SHA256 fingerprint matches the configured value to a temporary
+`known_hosts` file, then uses strict host checking for SSH and SCP. A failed scan or unmatched
+fingerprint stops deployment before authentication or upload. Obtain the fingerprint through
+a trusted channel, not by trusting an unverified network scan. Never reuse staging credentials
+for production, commit secret values, or print them in workflow logs.
 
 No GitHub **Environment variables** (`vars.*`) are required. Backend runtime variables
 (database, authentication, object storage, Firebase, and production `SERVER_PORT=8080`) remain
