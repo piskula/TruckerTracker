@@ -7,9 +7,7 @@ import org.junit.jupiter.api.Test
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.`when`
 import sk.momosilabs.truckTrack.account.model.AccountModel
-import sk.momosilabs.truckTrack.checklist.entity.ChecklistReminderStage
 import sk.momosilabs.truckTrack.checklist.model.ChecklistQuestionModel
-import sk.momosilabs.truckTrack.checklist.model.ChecklistReminderModel
 import sk.momosilabs.truckTrack.checklist.model.ChecklistResponseModel
 import sk.momosilabs.truckTrack.checklist.model.ChecklistText
 import sk.momosilabs.truckTrack.checklist.model.VehicleSnapshot
@@ -242,10 +240,7 @@ class SubmitChecklistResponseTest {
         override fun createResponse(model: ChecklistResponseModel): ChecklistResponseModel =
             model.also { createdResponses += it }
 
-        override fun findDriverIdsDueForReminder(periodStartDate: LocalDate, stage: ChecklistReminderStage): List<UUID> =
-            throw UnsupportedOperationException()
-
-        override fun createReminder(model: ChecklistReminderModel): ChecklistReminderModel =
+        override fun findDriverIdsDueForReminder(periodStartDate: LocalDate): List<UUID> =
             throw UnsupportedOperationException()
     }
 

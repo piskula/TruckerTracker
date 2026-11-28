@@ -4,9 +4,7 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.`when`
-import sk.momosilabs.truckTrack.checklist.entity.ChecklistReminderStage
 import sk.momosilabs.truckTrack.checklist.model.ChecklistQuestionModel
-import sk.momosilabs.truckTrack.checklist.model.ChecklistReminderModel
 import sk.momosilabs.truckTrack.checklist.model.ChecklistResponseAnswers
 import sk.momosilabs.truckTrack.checklist.model.ChecklistResponseModel
 import sk.momosilabs.truckTrack.checklist.model.ChecklistState
@@ -110,10 +108,7 @@ class GetChecklistStatusTest {
 
         override fun createResponse(model: ChecklistResponseModel): ChecklistResponseModel = throw UnsupportedOperationException()
 
-        override fun findDriverIdsDueForReminder(periodStartDate: LocalDate, stage: ChecklistReminderStage): List<UUID> =
-            throw UnsupportedOperationException()
-
-        override fun createReminder(model: ChecklistReminderModel): ChecklistReminderModel = throw UnsupportedOperationException()
+        override fun findDriverIdsDueForReminder(periodStartDate: LocalDate): List<UUID> = throw UnsupportedOperationException()
     }
 
     private companion object {

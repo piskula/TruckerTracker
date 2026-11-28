@@ -19,7 +19,6 @@ import sk.momosilabs.truckTrack.checklist.model.ChecklistResponseModel
 import sk.momosilabs.truckTrack.checklist.model.ChecklistText
 import sk.momosilabs.truckTrack.checklist.model.VehicleSnapshot
 import sk.momosilabs.truckTrack.checklist.persistence.repository.ChecklistQuestionRepository
-import sk.momosilabs.truckTrack.checklist.persistence.repository.ChecklistReminderRepository
 import sk.momosilabs.truckTrack.checklist.persistence.repository.ChecklistResponseRepository
 import sk.momosilabs.truckTrack.util.toUtcLocalDateTime
 import sk.momosilabs.truckTrack.util.toUtcOffsetDateTime
@@ -38,10 +37,9 @@ class ChecklistPersistenceProviderTest {
     private val objectMapper = ObjectMapper()
     private val questionRepository = mock(ChecklistQuestionRepository::class.java)
     private val responseRepository = mock(ChecklistResponseRepository::class.java)
-    private val reminderRepository = mock(ChecklistReminderRepository::class.java)
     private val vehicleRepository = mock(VehicleRepository::class.java)
     private val accountRepository = mock(AccountRepository::class.java)
-    private val provider = ChecklistPersistenceProvider(questionRepository, responseRepository, reminderRepository, vehicleRepository, accountRepository, objectMapper)
+    private val provider = ChecklistPersistenceProvider(questionRepository, responseRepository, vehicleRepository, accountRepository, objectMapper)
 
     private val truckEntity = VehicleEntity(id = 1, licensePlate = "BA-111-AA", make = "Volvo", model = "FH16", type = VehicleType.TRUCK)
     private val trailerEntity = VehicleEntity(id = 2, licensePlate = "BA-222-BB", make = "Krone", model = "Profi", type = VehicleType.TRAILER)

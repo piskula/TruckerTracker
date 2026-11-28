@@ -35,7 +35,8 @@ class ChecklistResponseEntity(
     @field:NotNull
     val answeredAtUtc: LocalDateTime,
 
-    val periodStartDate: LocalDate?,
+    @field:NotNull
+    val periodStartDate: LocalDate,
 
     @field:NotNull
     @Column(columnDefinition = "jsonb")

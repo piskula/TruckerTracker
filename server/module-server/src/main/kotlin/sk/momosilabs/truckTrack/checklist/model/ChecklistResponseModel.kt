@@ -10,7 +10,7 @@ data class ChecklistResponseModel(
     val trailerId: Long,
     val answeredById: UUID,
     val answeredAt: OffsetDateTime,
-    val periodStartDate: LocalDate?,
+    val periodStartDate: LocalDate,
     val answers: ChecklistResponseAnswers,
 )
 

@@ -2,7 +2,7 @@ package sk.momosilabs.truckTrack.checklist.service
 
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
-import sk.momosilabs.truckTrack.checklist.entity.ChecklistReminderStage
+import sk.momosilabs.truckTrack.checklist.model.ChecklistReminderStage
 import sk.momosilabs.truckTrack.push.model.PushMessage
 import sk.momosilabs.truckTrack.push.model.PushMessageType
 import sk.momosilabs.truckTrack.push.service.PushNotificationService

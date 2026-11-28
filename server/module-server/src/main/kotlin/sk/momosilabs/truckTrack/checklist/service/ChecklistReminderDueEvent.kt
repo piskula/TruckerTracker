@@ -1,6 +1,6 @@
 package sk.momosilabs.truckTrack.checklist.service
 
-import sk.momosilabs.truckTrack.checklist.entity.ChecklistReminderStage
+import sk.momosilabs.truckTrack.checklist.model.ChecklistReminderStage
 import java.util.UUID
 
 data class ChecklistReminderDueEvent(

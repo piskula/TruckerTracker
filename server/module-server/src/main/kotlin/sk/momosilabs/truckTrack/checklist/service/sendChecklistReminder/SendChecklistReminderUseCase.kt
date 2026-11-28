@@ -1,6 +1,6 @@
 package sk.momosilabs.truckTrack.checklist.service.sendChecklistReminder
 
-import sk.momosilabs.truckTrack.checklist.entity.ChecklistReminderStage
+import sk.momosilabs.truckTrack.checklist.model.ChecklistReminderStage
 
 interface SendChecklistReminderUseCase {
 

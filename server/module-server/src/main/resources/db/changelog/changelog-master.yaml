@@ -9,3 +9,5 @@ databaseChangeLog:
       file: db/changelog/2026/11/11-25-push-device-session.yaml
   - include:
       file: db/changelog/2026/11/11-26-checklist-reminder.yaml
+  - include:
+      file: db/changelog/2026/11/11-28-checklist-period-required.yaml
