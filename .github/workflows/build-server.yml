@@ -81,6 +81,7 @@ jobs:
     deploy:
         needs: [ verify, build ]
         runs-on: ubuntu-latest
+        environment: staging
         if: |
             github.event_name != 'pull_request' &&
             github.ref == 'refs/heads/main' &&
@@ -102,7 +103,7 @@ jobs:
                     host: ${{ secrets.DEPLOY_HOST }}
                     username: ${{ secrets.DEPLOY_USER }}
                     key: ${{ secrets.DEPLOY_SSH_KEY }}
-                    host_key: ${{ secrets.DEPLOY_HOST_KEY }}
+                    fingerprint: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
                     source: module-server-new.jar
                     target: ~/module-server-tt/
 
@@ -112,7 +113,7 @@ jobs:
                     host: ${{ secrets.DEPLOY_HOST }}
                     username: ${{ secrets.DEPLOY_USER }}
                     key: ${{ secrets.DEPLOY_SSH_KEY }}
-                    host_key: ${{ secrets.DEPLOY_HOST_KEY }}
+                    fingerprint: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
                     script: |
                         rm -f ~/module-server-tt/module-server.jar.bak
                         systemctl stop trucker-service.service
