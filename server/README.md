@@ -98,7 +98,7 @@ Add these under each environment's **Environment secrets**:
 | `staging` | `DEPLOY_HOST` | Staging SSH hostname or IP |
 | `staging` | `DEPLOY_USER` | Existing staging SSH deployment account |
 | `staging` | `DEPLOY_SSH_KEY` | Private key for that account, usable non-interactively |
-| `staging` | `DEPLOY_HOST_KEY` | SHA256 SSH host-key fingerprint, including the `SHA256:` prefix |
+| `staging` | `DEPLOY_SSH_FINGERPRINT` | SHA256 SSH host-key fingerprint, including the `SHA256:` prefix |
 | `production` | `DEPLOY_HOST` | Production SSH hostname or IP |
 | `production` | `DEPLOY_USER` | Production SSH deployment account (`deploy` for the documented VM setup) |
 | `production` | `DEPLOY_SSH_KEY` | Dedicated private key for that production account, usable non-interactively |
@@ -107,7 +107,7 @@ Add these under each environment's **Environment secrets**:
 `DEPLOY_HOST`, `DEPLOY_USER`, and `DEPLOY_SSH_KEY` use the same names in both environments,
 with separate values selected by the deployment job's environment.
 
-`DEPLOY_HOST_KEY` is a fingerprint used by both staging SSH actions, not a public-key line
+`DEPLOY_SSH_FINGERPRINT` is a fingerprint used by both staging SSH actions, not a public-key line
 or a `known_hosts` entry. `DEPLOY_SSH_KNOWN_HOSTS` is a full `known_hosts` entry, not a
 fingerprint. Verify both through a trusted channel. Never reuse staging credentials for
 production, commit secret values, or print them in workflow logs.
@@ -120,7 +120,8 @@ on their respective VMs; they are not deployment secrets and are not uploaded by
 
 The repository owner must create both environments with the restrictions above; referencing
 an environment in YAML does not configure its secrets or protection rules. Re-enter staging's
-four `DEPLOY_*` values from their secure source. GitHub cannot reveal existing secret values.
+four deployment secret values from their secure source, renaming the old `DEPLOY_HOST_KEY`
+to `DEPLOY_SSH_FINGERPRINT`. GitHub cannot reveal existing secret values.
 After a successful staging deployment, remove their repository-level copies; otherwise GitHub
 can fall back to those when environment secrets are missing. Leave mobile secrets unchanged.
 

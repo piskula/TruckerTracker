@@ -160,10 +160,10 @@ jobs:
                     DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
                     DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
                     DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-                    DEPLOY_HOST_KEY: ${{ secrets.DEPLOY_HOST_KEY }}
+                    DEPLOY_SSH_FINGERPRINT: ${{ secrets.DEPLOY_SSH_FINGERPRINT }}
                 run: |
                     set -euo pipefail
-                    for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_HOST_KEY; do
+                    for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_SSH_FINGERPRINT; do
                         if [[ -z "${!name}" ]]; then
                             echo "::error::Missing required staging secret: $name"
                             exit 1
@@ -185,7 +185,7 @@ jobs:
                     host: ${{ secrets.DEPLOY_HOST }}
                     username: ${{ secrets.DEPLOY_USER }}
                     key: ${{ secrets.DEPLOY_SSH_KEY }}
-                    fingerprint: ${{ secrets.DEPLOY_HOST_KEY }}
+                    fingerprint: ${{ secrets.DEPLOY_SSH_FINGERPRINT }}
                     source: module-server-new.jar
                     target: ~/module-server-tt/
 
@@ -195,7 +195,7 @@ jobs:
                     host: ${{ secrets.DEPLOY_HOST }}
                     username: ${{ secrets.DEPLOY_USER }}
                     key: ${{ secrets.DEPLOY_SSH_KEY }}
-                    fingerprint: ${{ secrets.DEPLOY_HOST_KEY }}
+                    fingerprint: ${{ secrets.DEPLOY_SSH_FINGERPRINT }}
                     script: |
                         rm -f ~/module-server-tt/module-server.jar.bak
                         systemctl stop trucker-service.service
