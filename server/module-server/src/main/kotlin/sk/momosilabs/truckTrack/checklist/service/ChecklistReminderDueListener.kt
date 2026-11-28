@@ -4,7 +4,7 @@ import org.springframework.scheduling.annotation.Async
 import org.springframework.stereotype.Component
 import org.springframework.transaction.event.TransactionPhase
 import org.springframework.transaction.event.TransactionalEventListener
-import sk.momosilabs.truckTrack.checklist.entity.ChecklistReminderStage
+import sk.momosilabs.truckTrack.checklist.model.ChecklistReminderStage
 import sk.momosilabs.truckTrack.push.model.PushMessage
 import sk.momosilabs.truckTrack.push.service.PushNotificationService
 
@@ -23,6 +23,5 @@ class ChecklistReminderDueListener(
         when (this) {
             ChecklistReminderStage.WEEK_START -> PushMessage.checklistReminderWeekStart()
             ChecklistReminderStage.TWO_DAYS_LEFT -> PushMessage.checklistReminderTwoDaysLeft()
-            ChecklistReminderStage.DAILY -> PushMessage.checklistReminderDaily()
         }
 }

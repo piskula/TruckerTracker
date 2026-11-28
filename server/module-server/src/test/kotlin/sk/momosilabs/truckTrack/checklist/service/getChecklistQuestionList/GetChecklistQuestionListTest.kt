@@ -3,9 +3,7 @@ package sk.momosilabs.truckTrack.checklist.service.getChecklistQuestionList
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Test
-import sk.momosilabs.truckTrack.checklist.entity.ChecklistReminderStage
 import sk.momosilabs.truckTrack.checklist.model.ChecklistQuestionModel
-import sk.momosilabs.truckTrack.checklist.model.ChecklistReminderModel
 import sk.momosilabs.truckTrack.checklist.model.ChecklistResponseModel
 import sk.momosilabs.truckTrack.checklist.service.ChecklistPersistence
 import sk.momosilabs.truckTrack.config.GlobalUnprocessableException
@@ -115,9 +113,7 @@ class GetChecklistQuestionListTest {
 
         override fun findResponse(answeredById: UUID, periodStartDate: LocalDate): ChecklistResponseModel? = throw UnsupportedOperationException()
         override fun createResponse(model: ChecklistResponseModel): ChecklistResponseModel = throw UnsupportedOperationException()
-        override fun findDriverIdsDueForReminder(periodStartDate: LocalDate, stage: ChecklistReminderStage): List<UUID> =
-            throw UnsupportedOperationException()
-        override fun createReminder(model: ChecklistReminderModel): ChecklistReminderModel = throw UnsupportedOperationException()
+        override fun findDriverIdsDueForReminder(periodStartDate: LocalDate): List<UUID> = throw UnsupportedOperationException()
     }
 
     private companion object {
