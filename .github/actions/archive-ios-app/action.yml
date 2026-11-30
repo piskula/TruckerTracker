@@ -78,6 +78,7 @@ runs:
                     DEVELOPMENT_TEAM="$IOS_TEAM_ID" \
                     PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
                     CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+                    DEBUG_INFORMATION_FORMAT=dwarf-with-dsym \
                     "${VERSION_ARGS[@]}"
 
         -   name: Export signed .ipa (${{ inputs.environment }})
@@ -135,7 +136,12 @@ runs:
             env:
                 APP_ENVIRONMENT: ${{ inputs.environment }}
             run: |
+                DSYM_PATH="$RUNNER_TEMP/iosApp-$APP_ENVIRONMENT.xcarchive/dSYMs"
+                if [ ! -s "$DSYM_PATH/iosApp.app.dSYM/Contents/Resources/DWARF/iosApp" ]; then
+                    echo "::error::The archived app dSYM is missing or empty; cannot upload Crashlytics symbols."
+                    exit 1
+                fi
                 app/app/ios/Pods/FirebaseCrashlytics/upload-symbols \
                     -gsp app/app/ios/iosApp/GoogleService-Info.plist \
                     -p ios \
-                    "$RUNNER_TEMP/iosApp-$APP_ENVIRONMENT.xcarchive/dSYMs"
+                    "$DSYM_PATH"

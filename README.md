@@ -176,6 +176,10 @@ For day-to-day work you'll usually want just one side:
 | Push `server-X.Y.Z` | Checked, versioned server JAR + checksum on GitHub Releases, then production deployment |
 | Push `mobile-X.Y.Z` | Signed mobile release, Firebase distribution, Google Play internal track and TestFlight when configured |
 
+Signed iOS archives generate and upload dSYMs to Firebase Crashlytics for both `main` Debug
+deployments and tagged Release builds. A missing or empty app dSYM fails the archive action
+before distribution. Unsigned Simulator fallback builds do not upload symbols.
+
 Release tags must point to a commit already on `main`; server and mobile versions advance
 independently. Each release includes component-specific notes and its source commit.
 After merging, tag the desired commit:
