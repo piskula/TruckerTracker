@@ -1,4 +1,6 @@
-platform :ios, '15.0'
+ios_deployment_target = '15.0'
+
+platform :ios, ios_deployment_target
 use_frameworks!
 
 target 'iosApp' do
@@ -13,6 +15,10 @@ post_install do |installer|
     target.build_configurations.each do |config|
       config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
       config.build_settings['CODE_SIGNING_REQUIRED'] = 'NO'
+      pod_deployment_target = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if pod_deployment_target && Gem::Version.new(pod_deployment_target) < Gem::Version.new(ios_deployment_target)
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = ios_deployment_target
+      end
     end
   end
 end

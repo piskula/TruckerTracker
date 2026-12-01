@@ -13,7 +13,7 @@ iosApp/
   GoogleService-Info.plist  ← Firebase config, not committed — see setup-local-tools skill
   PrivacyInfo.xcprivacy     ← App privacy manifest: collected data + required-reason APIs (UserDefaults, file timestamps/disk space via Coil's disk cache, boot time via Compose). Update it when adding a dependency or platform API in one of Apple's required-reason categories; keep it consistent with docs/privacy-policy.md
 Environment.xcconfig   ← Per-environment values (bundle ID, display name, API/realm URLs, OAuth client, scheme), selected by APP_ENVIRONMENT (staging|prod, default staging). Project-level base configuration — CocoaPods owns the target-level one. See app/README.md → "Build variants"
-Podfile                ← CocoaPods deps (FirebaseCore, FirebaseCrashlytics, FirebaseMessaging, DeviceKit)
+Podfile                ← CocoaPods deps (FirebaseCore, FirebaseCrashlytics, FirebaseMessaging, DeviceKit). Its post_install hook raises every pod target's IPHONEOS_DEPLOYMENT_TARGET to the app's own (15.0) — Xcode 27 rejects targets below 15.0 and several transitive Firebase pods still declare 9.0–13.0
 ```
 
 ## Responsibilities
