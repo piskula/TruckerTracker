@@ -109,7 +109,7 @@ jobs:
         # Builds real signed .ipas once the iOS signing secrets below are all configured; until
         # then it falls back to unsigned iOS Simulator builds so CI keeps passing. No code
         # changes are needed to flip over — just add the secrets. See docs/KMP_IOS_READINESS.md.
-        runs-on: macos-15
+        runs-on: xcode-27
         outputs:
             signed: ${{ steps.check-secrets.outputs.configured }}
 

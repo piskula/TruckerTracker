@@ -112,7 +112,7 @@ jobs:
 
     build-ios:
         needs: [ prepare ]
-        runs-on: macos-15
+        runs-on: xcode-27
         outputs:
             signed: ${{ steps.check-secrets.outputs.configured }}
             app-store: ${{ steps.check-secrets.outputs.app-store }}
@@ -462,7 +462,7 @@ jobs:
     upload-testflight:
         needs: [ prepare, build-ios, publish-release ]
         if: needs.build-ios.outputs.signed == 'true' && needs.build-ios.outputs.app-store == 'true'
-        runs-on: macos-15
+        runs-on: xcode-27
         env:
             VERSION_NAME: ${{ needs.prepare.outputs.version-name }}
 

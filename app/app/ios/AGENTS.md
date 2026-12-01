@@ -28,6 +28,7 @@ Podfile                ← CocoaPods deps (FirebaseCore, FirebaseCrashlytics, Fi
 - Do **not** add SwiftUI screens here. Every screen lives in a `feature/*/impl` module as a Compose Multiplatform Composable, shared with Android.
 - Do **not** add business logic here — this target is a thin shell, same as `app:android`.
 - Building requires macOS + Xcode 15+ + CocoaPods (`pod install` in this directory generates `iosApp.xcworkspace` — open that, not the `.xcodeproj`, after the first `pod install`).
+- Builds uploaded to App Store Connect (TestFlight/App Store) must use the iOS 27 SDK, i.e. Xcode 27+ (Apple enforces it from April 2027, ITMS-90725). CI's iOS jobs therefore run on GitHub's `xcode-27` runner image with `latest-stable` Xcode — don't move them back to a `macos-*` image that only ships Xcode 26.
 
 ## Depends On
 

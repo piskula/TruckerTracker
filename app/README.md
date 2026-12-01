@@ -133,7 +133,7 @@ issues. iOS Universal Links may remain in Safari for same-domain browsing or use
 |---|---|---|---|
 | JDK 25 | Gradle toolchain (`jvmToolchain(25)`, all modules) | `java -version` | — |
 | Android SDK (cmdline-tools, platform 37, build-tools) | `./gradlew :app:android:assembleStagingDebug`, Android Studio | Android SDK path env var set (`ANDROID_HOME`) | — |
-| Xcode 15+ + command line tools (**macOS only**) | Building `app:ios` | `xcode-select -p` | — |
+| Xcode 15+ + command line tools (**macOS only**) | Building `app:ios` (Xcode 27+ for anything uploaded to App Store Connect) | `xcode-select -p` | — |
 | CocoaPods (**macOS only**) | Linking Firebase into `app:ios` (`ios/Podfile`) | `pod --version` | — |
 | [`gh`](https://cli.github.com/) (GitHub CLI) | Agents inspecting CI runs/PRs/releases (`analyze-ci-failure`, `release-app` skills) | `gh auth status` | `gh auth login` |
 | Node.js 20+ (current LTS) | Runs the Firebase MCP server via `npx` | `node --version` | — |
