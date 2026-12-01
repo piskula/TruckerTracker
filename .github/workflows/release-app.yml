@@ -159,20 +159,6 @@ jobs:
                     ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
                     ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
 
-            -   name: Cache CocoaPods
-                if: steps.check-secrets.outputs.configured == 'true'
-                uses: actions/cache@v6
-                with:
-                    path: |
-                        app/app/ios/Pods
-                        ~/Library/Caches/CocoaPods
-                    key: cocoapods-${{ hashFiles('app/app/ios/Podfile') }}
-
-            -   name: Install CocoaPods dependencies
-                if: steps.check-secrets.outputs.configured == 'true'
-                working-directory: app/app/ios
-                run: pod install
-
             -   name: Import signing certificate and provisioning profiles
                 if: steps.check-secrets.outputs.configured == 'true'
                 env:

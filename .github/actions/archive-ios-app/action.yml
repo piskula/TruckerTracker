@@ -66,8 +66,10 @@ runs:
                     VERSION_ARGS+=(MARKETING_VERSION="$MARKETING_VERSION_INPUT")
                 fi
                 xcodebuild archive \
-                    -workspace app/app/ios/iosApp.xcworkspace \
+                    -project app/app/ios/iosApp.xcodeproj \
                     -scheme iosApp \
+                    -onlyUsePackageVersionsFromResolvedFile \
+                    -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages" \
                     -sdk iphoneos \
                     -configuration "$CONFIGURATION" \
                     -archivePath "$RUNNER_TEMP/iosApp-$APP_ENVIRONMENT.xcarchive" \
@@ -135,7 +137,7 @@ runs:
             env:
                 APP_ENVIRONMENT: ${{ inputs.environment }}
             run: |
-                app/app/ios/Pods/FirebaseCrashlytics/upload-symbols \
+                "$RUNNER_TEMP/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols" \
                     -gsp app/app/ios/iosApp/GoogleService-Info.plist \
                     -p ios \
                     "$RUNNER_TEMP/iosApp-$APP_ENVIRONMENT.xcarchive/dSYMs"
