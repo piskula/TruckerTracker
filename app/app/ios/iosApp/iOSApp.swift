@@ -56,7 +56,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
-        IosPushBridge.shared.notificationSettingsUrl = Self.notificationSettingsUrl
         UNUserNotificationCenter.current().delegate = self
         Messaging.messaging().delegate = self
         application.registerForRemoteNotifications()
@@ -91,13 +90,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             IosAppInitializerKt.openIosAppLink(url: deepLink)
         }
         completionHandler()
-    }
-
-    private static var notificationSettingsUrl: String {
-        if #available(iOS 16.0, *) {
-            return UIApplication.openNotificationSettingsURLString
-        }
-        return UIApplication.openSettingsURLString
     }
 
     private static func stringValues(of userInfo: [AnyHashable: Any]) -> [String: String] {
