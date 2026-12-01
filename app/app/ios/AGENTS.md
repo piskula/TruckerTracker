@@ -12,7 +12,7 @@ iosApp/
   iosApp.entitlements  ← aps-environment (push notifications), set as CODE_SIGN_ENTITLEMENTS for every configuration of the iosApp target
   GoogleService-Info.plist  ← Firebase config, not committed — see setup-local-tools skill
   PrivacyInfo.xcprivacy     ← App privacy manifest: collected data + required-reason APIs (UserDefaults, file timestamps/disk space via Coil's disk cache, boot time via Compose). Update it when adding a dependency or platform API in one of Apple's required-reason categories; keep it consistent with docs/privacy-policy.md
-Environment.xcconfig   ← Per-environment values (bundle ID, display name, API/realm URLs, OAuth client, scheme), selected by APP_ENVIRONMENT (staging|prod, default staging). Project-level base configuration. See app/README.md → "Build variants"
+Environment.xcconfig   ← Per-environment values (bundle ID, display name, API/realm URLs, OAuth client, scheme), selected by APP_ENVIRONMENT (staging|prod, default staging). Project-level base configuration. It also maps PROVISIONING_PROFILE_SPECIFIER to TT_PROVISIONING_PROFILE, which CI passes to xcodebuild instead of PROVISIONING_PROFILE_SPECIFIER itself: command-line build settings reach every target, and the Swift package targets reject a provisioning profile. See app/README.md → "Build variants"
 iosApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved  ← Pinned Swift package versions (Firebase, DeviceKit and their transitive packages). CI builds with -onlyUsePackageVersionsFromResolvedFile, so update it from Xcode (File → Packages → Update to Latest Package Versions) and commit it with any package change
 ```
 

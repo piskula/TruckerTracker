@@ -78,7 +78,7 @@ runs:
                     CODE_SIGN_STYLE=Manual \
                     CODE_SIGN_IDENTITY="Apple Distribution" \
                     DEVELOPMENT_TEAM="$IOS_TEAM_ID" \
-                    PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
+                    TT_PROVISIONING_PROFILE="$PROFILE_NAME" \
                     CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
                     "${VERSION_ARGS[@]}"
 
