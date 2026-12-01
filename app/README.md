@@ -55,7 +55,9 @@ This matches the client compilation target even when the composite build's Gradl
 
 Photo picking and saving use FileKit's `filekit-dialogs-compose` API. The Android shell registers
 FileKit with its activity for suspend save dialogs; picker and file I/O failures use the existing
-error reporter. iOS Firebase pods remain unpinned and resolve the latest releases with `pod update`.
+error reporter. iOS native dependencies (Firebase, DeviceKit) are Swift packages pinned in
+`ios/iosApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`; update them in
+Xcode (File → Packages → Update to Latest Package Versions) and commit the new `Package.resolved`.
 
 ## Getting started
 
@@ -133,8 +135,7 @@ issues. iOS Universal Links may remain in Safari for same-domain browsing or use
 |---|---|---|---|
 | JDK 25 | Gradle toolchain (`jvmToolchain(25)`, all modules) | `java -version` | — |
 | Android SDK (cmdline-tools, platform 37, build-tools) | `./gradlew :app:android:assembleStagingDebug`, Android Studio | Android SDK path env var set (`ANDROID_HOME`) | — |
-| Xcode 15+ + command line tools (**macOS only**) | Building `app:ios` (Xcode 27+ for anything uploaded to App Store Connect) | `xcode-select -p` | — |
-| CocoaPods (**macOS only**) | Linking Firebase into `app:ios` (`ios/Podfile`) | `pod --version` | — |
+| Xcode 27+ + command line tools (**macOS only**) | Building `app:ios` (also resolves its Swift packages) | `xcode-select -p` | — |
 | [`gh`](https://cli.github.com/) (GitHub CLI) | Agents inspecting CI runs/PRs/releases (`analyze-ci-failure`, `release-app` skills) | `gh auth status` | `gh auth login` |
 | Node.js 20+ (current LTS) | Runs the Firebase MCP server via `npx` | `node --version` | — |
 | [`firebase-tools`](https://firebase.google.com/docs/cli) | Firebase App Distribution setup, Crashlytics analysis, and the underlying tool the Firebase MCP server wraps | `firebase --version` | `firebase login` |
@@ -155,8 +156,8 @@ every task with `:app:`, e.g. `:app:app:android:assembleStagingDebug`.
 **Android** — `./gradlew :app:android:assembleStagingDebug`, or open `app/` in Android Studio and
 run the `app:android` configuration.
 
-**iOS** — run `pod install` in `app/ios` (generates `iosApp.xcworkspace`), then open
-`app/ios/iosApp.xcworkspace` (not the `.xcodeproj`) in Xcode (15+) and run.
+**iOS** — open `app/ios/iosApp.xcodeproj` in Xcode (27+) and run; Xcode fetches the Swift
+packages on first open.
 
 ### Build variants
 
@@ -186,7 +187,7 @@ without leaving the terminal.
 - The build and distribute jobs cover **both** environments (staging and prod) — see [Build variants](#build-variants).
 - **`build-android`** — assembles the staging and prod debug APKs in one Gradle run.
 - **`build-ios`** — archives a signed, device-installable staging and prod `.ipa` one after the other
-  (sharing the Kotlin framework and CocoaPods build) if the iOS signing secrets are configured;
+  (sharing the Kotlin framework and Swift package build) if the iOS signing secrets are configured;
   otherwise falls back to unsigned iOS Simulator apps. The per-environment archive/export/dSYM
   steps live in the local `.github/actions/archive-ios-app` action.
 - **`publish-release`** — replaces the assets on the repo's `latest` pre-release with whichever

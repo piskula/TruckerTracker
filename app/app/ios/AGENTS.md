@@ -12,8 +12,8 @@ iosApp/
   iosApp.entitlements  ← aps-environment (push notifications), set as CODE_SIGN_ENTITLEMENTS for every configuration of the iosApp target
   GoogleService-Info.plist  ← Firebase config, not committed — see setup-local-tools skill
   PrivacyInfo.xcprivacy     ← App privacy manifest: collected data + required-reason APIs (UserDefaults, file timestamps/disk space via Coil's disk cache, boot time via Compose). Update it when adding a dependency or platform API in one of Apple's required-reason categories; keep it consistent with docs/privacy-policy.md
-Environment.xcconfig   ← Per-environment values (bundle ID, display name, API/realm URLs, OAuth client, scheme), selected by APP_ENVIRONMENT (staging|prod, default staging). Project-level base configuration — CocoaPods owns the target-level one. See app/README.md → "Build variants"
-Podfile                ← CocoaPods deps (FirebaseCore, FirebaseCrashlytics, FirebaseMessaging, DeviceKit). Its post_install hook deletes every pod target's own IPHONEOS_DEPLOYMENT_TARGET so pods inherit the Podfile's `platform :ios` (17.0, same as the app target). CocoaPods otherwise uses each podspec's minimum, Xcode 27 rejects anything below 15.0, and several transitive Firebase pods still declare 9.0–13.0
+Environment.xcconfig   ← Per-environment values (bundle ID, display name, API/realm URLs, OAuth client, scheme), selected by APP_ENVIRONMENT (staging|prod, default staging). Project-level base configuration. See app/README.md → "Build variants"
+iosApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved  ← Pinned Swift package versions (Firebase, DeviceKit and their transitive packages). CI builds with -onlyUsePackageVersionsFromResolvedFile, so update it from Xcode (File → Packages → Update to Latest Package Versions) and commit it with any package change
 ```
 
 ## Responsibilities
@@ -27,9 +27,11 @@ Podfile                ← CocoaPods deps (FirebaseCore, FirebaseCrashlytics, Fi
 
 - Do **not** add SwiftUI screens here. Every screen lives in a `feature/*/impl` module as a Compose Multiplatform Composable, shared with Android.
 - Do **not** add business logic here — this target is a thin shell, same as `app:android`.
-- Building requires macOS + Xcode 15+ + CocoaPods (`pod install` in this directory generates `iosApp.xcworkspace` — open that, not the `.xcodeproj`, after the first `pod install`).
+- Building requires macOS + Xcode 27+. Open `iosApp.xcodeproj` directly; Xcode fetches the Swift packages itself. There is no CocoaPods, no `.xcworkspace` and no `pod install`.
+- Native iOS dependencies are Swift packages added to `iosApp.xcodeproj` (Xcode → File → Add Package Dependencies), never CocoaPods: CocoaPods trunk is read-only since December 2026, and Firebase only ships new versions as Swift packages.
 - Builds uploaded to App Store Connect (TestFlight/App Store) must use the iOS 27 SDK, i.e. Xcode 27+ (Apple enforces it from April 2027, ITMS-90725). CI's iOS jobs therefore run on GitHub's `xcode-27` runner image with `latest-stable` Xcode — don't move them back to a `macos-*` image that only ships Xcode 26.
 
 ## Depends On
 
-- `app:shared`'s `Shared.framework` (Kotlin/Native), embedded via Gradle, not CocoaPods/SPM.
+- `app:shared`'s `Shared.framework` (Kotlin/Native, static), embedded via Gradle, not as a Swift package.
+- Swift packages: `firebase-ios-sdk` (FirebaseCore, FirebaseCrashlytics, FirebaseMessaging) and `DeviceKit`. FirebaseCore and FirebaseCrashlytics are linked for the GitLive Kotlin SDK inside `Shared.framework`, which doesn't bring the native Firebase SDK along.
