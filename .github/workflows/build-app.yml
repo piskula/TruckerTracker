@@ -109,7 +109,7 @@ jobs:
         # Builds real signed .ipas once the iOS signing secrets below are all configured; until
         # then it falls back to unsigned iOS Simulator builds so CI keeps passing. No code
         # changes are needed to flip over — just add the secrets. See docs/KMP_IOS_READINESS.md.
-        runs-on: macos-15
+        runs-on: xcode-27
         outputs:
             signed: ${{ steps.check-secrets.outputs.configured }}
 
@@ -124,18 +124,6 @@ jobs:
                 uses: maxim-lobanov/setup-xcode@v1
                 with:
                     xcode-version: latest-stable
-
-            -   name: Cache CocoaPods
-                uses: actions/cache@v6
-                with:
-                    path: |
-                        app/app/ios/Pods
-                        ~/Library/Caches/CocoaPods
-                    key: cocoapods-${{ hashFiles('app/app/ios/Podfile') }}
-
-            -   name: Install CocoaPods dependencies
-                working-directory: app/app/ios
-                run: pod install
 
             -   name: Check iOS signing secrets are configured
                 id: check-secrets
@@ -167,8 +155,9 @@ jobs:
                             --project trucktrack-cf134 \
                             -o app/app/ios/iosApp/GoogleService-Info.plist
                         xcodebuild \
-                            -workspace app/app/ios/iosApp.xcworkspace \
+                            -project app/app/ios/iosApp.xcodeproj \
                             -scheme iosApp \
+                            -onlyUsePackageVersionsFromResolvedFile \
                             -sdk iphonesimulator \
                             -configuration Debug \
                             -destination 'generic/platform=iOS Simulator' \

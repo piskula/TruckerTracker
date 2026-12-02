@@ -12,6 +12,10 @@
 		914FF952E23F1E75C297F41C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5C31FA76D641886716012189 /* Assets.xcassets */; };
 		A1B2C3D4E5F60718293A4B5C /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F1E2D3C4B5A6978869504132 /* GoogleService-Info.plist */; };
 		7A3E9C1B2D4F6A8B0C1D2E3F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8B4F0D2C3E5A7B9C1D2E3F40 /* PrivacyInfo.xcprivacy */; };
+		7B3C4D5E6F708192030A1B01 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6A2B3C4D5E6F708192030A01 /* FirebaseCore */; };
+		7B3C4D5E6F708192030A1B02 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 6A2B3C4D5E6F708192030A02 /* FirebaseCrashlytics */; };
+		7B3C4D5E6F708192030A1B03 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 6A2B3C4D5E6F708192030A03 /* FirebaseMessaging */; };
+		7B3C4D5E6F708192030A1B04 /* DeviceKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6A2B3C4D5E6F708192030A04 /* DeviceKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +35,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7B3C4D5E6F708192030A1B01 /* FirebaseCore in Frameworks */,
+				7B3C4D5E6F708192030A1B02 /* FirebaseCrashlytics in Frameworks */,
+				7B3C4D5E6F708192030A1B03 /* FirebaseMessaging in Frameworks */,
+				7B3C4D5E6F708192030A1B04 /* DeviceKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -85,6 +93,12 @@
 			dependencies = (
 			);
 			name = iosApp;
+			packageProductDependencies = (
+				6A2B3C4D5E6F708192030A01 /* FirebaseCore */,
+				6A2B3C4D5E6F708192030A02 /* FirebaseCrashlytics */,
+				6A2B3C4D5E6F708192030A03 /* FirebaseMessaging */,
+				6A2B3C4D5E6F708192030A04 /* DeviceKit */,
+			);
 			productName = iosApp;
 			productReference = 18C9A1ED499AFACF904BBAE3 /* iosApp.app */;
 			productType = "com.apple.product-type.application";
@@ -117,6 +131,10 @@
 				Base,
 			);
 			mainGroup = 9DFE6E652E1BF1D4C37EA01F;
+			packageReferences = (
+				5E1F0A2B3C4D5E6F70819203 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				5E1F0A2B3C4D5E6F70819204 /* XCRemoteSwiftPackageReference "DeviceKit" */,
+			);
 			productRefGroup = 50734A22C0C63768E1BDDCE0 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -225,7 +243,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -281,7 +299,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -305,7 +323,7 @@
 					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
 				);
 				INFOPLIST_FILE = iosApp/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -338,7 +356,7 @@
 					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
 				);
 				INFOPLIST_FILE = iosApp/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -379,6 +397,48 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5E1F0A2B3C4D5E6F70819203 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+		5E1F0A2B3C4D5E6F70819204 /* XCRemoteSwiftPackageReference "DeviceKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/devicekit/DeviceKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6A2B3C4D5E6F708192030A01 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E1F0A2B3C4D5E6F70819203 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		6A2B3C4D5E6F708192030A02 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E1F0A2B3C4D5E6F70819203 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		6A2B3C4D5E6F708192030A03 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E1F0A2B3C4D5E6F70819203 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		6A2B3C4D5E6F708192030A04 /* DeviceKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E1F0A2B3C4D5E6F70819204 /* XCRemoteSwiftPackageReference "DeviceKit" */;
+			productName = DeviceKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D72A72121175D8BEF1C66861 /* Project object */;
 }

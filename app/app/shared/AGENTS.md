@@ -15,7 +15,7 @@ commonMain/
 iosMain/
   MainViewController.kt     ← ComposeUIViewController { TruckTrackApp() } entry point, exposed to Swift
   IosAppInitializer.kt      ← bootstrapIosApp(), Swift-facing counterpart to AppInitializer
-  IosPushBridge.kt          ← IosPushBridge object, Swift-facing (IosPushBridge.shared): the Firebase Installation ID, foreground push data, the device name and the notification settings URL from the Swift shell, forwarded to core:push's IosPushEvents
+  IosPushBridge.kt          ← IosPushBridge object, Swift-facing (IosPushBridge.shared): the Firebase Installation ID, foreground push data and the device name from the Swift shell, forwarded to core:push's IosPushEvents
 ```
 
 ## Responsibilities
