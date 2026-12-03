@@ -93,6 +93,25 @@ jobs:
                         mv "$OUTPUTS/bundle/${ENVIRONMENT}Release/android-$ENVIRONMENT-release.aab" "dist/truck-track-$ENVIRONMENT-$VERSION_NAME.aab"
                     done
 
+            -   name: Verify APK signatures
+                env:
+                    RELEASE_CERT_SHA256: a9bc82f201831ffa830bfabf1741afa2055f4210fb6cda02f09d4d69a8b4b191
+                run: |
+                    set -euo pipefail
+                    apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)apksigner"
+                    for apk in dist/*.apk; do
+                        if ! output="$("$apksigner" verify --print-certs "$apk" 2>&1)"; then
+                            echo "::error::$apk is unsigned or its signature does not verify"
+                            exit 1
+                        fi
+                        signer="$(sed -n -E 's/.*certificate SHA-256 digest: *([0-9a-fA-F]+).*/\1/p' <<< "$output" | sort -u)"
+                        if [ "$signer" != "$RELEASE_CERT_SHA256" ]; then
+                            echo "::error::$apk is signed by '$signer', expected the release certificate"
+                            exit 1
+                        fi
+                        echo "$apk is signed by the release certificate"
+                    done
+
             -   name: Upload Android release artifacts
                 uses: actions/upload-artifact@v7
                 with:
@@ -482,3 +501,13 @@ jobs:
             -   name: Remove App Store Connect API key
                 if: always()
                 run: rm -rf "$HOME/.appstoreconnect/private_keys"
+
+    publish-apk-to-vm:
+        needs: [ prepare, publish-release ]
+        uses: ./.github/workflows/publish-apk-to-vm.yml
+        permissions:
+            contents: read
+        with:
+            version-name: ${{ needs.prepare.outputs.version-name }}
+            version-code: ${{ needs.prepare.outputs.version-code }}
+        secrets: inherit
