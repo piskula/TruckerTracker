@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.momosi.trucktrack.core.applinks.issueAppLinkUrl
 import com.momosi.trucktrack.core.common.network.FailureReason
 import com.momosi.trucktrack.core.issue.model.ActionCapabilities
 import com.momosi.trucktrack.core.issue.model.Issue
@@ -86,6 +87,7 @@ import com.momosi.trucktrack.core.uilibrary.components.Toolbar
 import com.momosi.trucktrack.core.uilibrary.components.TopBarIconButton
 import com.momosi.trucktrack.core.uilibrary.icons.TruckTrackIcons
 import com.momosi.trucktrack.core.uilibrary.modifier.ShimmerGroup
+import com.momosi.trucktrack.core.uilibrary.rememberTextSharer
 import com.momosi.trucktrack.core.uilibrary.theme.AppTheme
 import com.momosi.trucktrack.core.uilibrary.theme.Shapes
 import com.momosi.trucktrack.core.uilibrary.theme.TruckTrackTheme
@@ -174,6 +176,8 @@ internal fun IssueDetailScreen(
         onBack(true)
     }
 
+    val shareText = rememberTextSharer()
+
     LaunchedEffect(justUpdated) {
         if (justUpdated) {
             viewModel.onAction(IssueDetailAction.Retry)
@@ -186,6 +190,7 @@ internal fun IssueDetailScreen(
         onBack = { onBack(shouldReload) },
         onRetry = { viewModel.onAction(IssueDetailAction.Retry) },
         onEdit = onNavigateToEdit,
+        onShare = { shareText(issueAppLinkUrl(issueId)) },
         onUpdateComment = { viewModel.onAction(IssueDetailAction.UpdateComment(it)) },
         onSendComment = { viewModel.onAction(IssueDetailAction.SendComment) },
         onIssueStart = { viewModel.onAction(IssueDetailAction.IssueStarted(it)) },
@@ -207,6 +212,7 @@ private fun IssueDetailScreenContent(
     onBack: () -> Unit,
     onRetry: () -> Unit,
     onEdit: () -> Unit,
+    onShare: () -> Unit,
     onUpdateComment: (String) -> Unit,
     onSendComment: () -> Unit,
     onIssueStart: (Issue) -> Unit,
@@ -295,6 +301,11 @@ private fun IssueDetailScreenContent(
             title = stringResource(Res.string.issue_detail_title, state.issueId),
             onBack = onBack,
             actions = {
+                TopBarIconButton(
+                    icon = TruckTrackIcons.Share,
+                    onClick = onShare,
+                    modifier = Modifier.testTag("issue_detail_share_button"),
+                )
                 if (phase == IssueDetailPhase.Loaded && state.capabilities.editing.canEditAny) {
                     TopBarIconButton(
                         icon = TruckTrackIcons.Edit,
@@ -1301,6 +1312,7 @@ private fun IssueDetailLoadedPreview() {
             onBack = {},
             onRetry = {},
             onEdit = {},
+            onShare = {},
             onUpdateComment = {},
             onSendComment = {},
             onIssueStart = {},
@@ -1328,6 +1340,7 @@ private fun IssueDetailHistoryEmptyPreview() {
             onBack = {},
             onRetry = {},
             onEdit = {},
+            onShare = {},
             onUpdateComment = {},
             onSendComment = {},
             onIssueStart = {},
@@ -1351,6 +1364,7 @@ private fun IssueDetailFullLoadingPreview() {
             onBack = {},
             onRetry = {},
             onEdit = {},
+            onShare = {},
             onUpdateComment = {},
             onSendComment = {},
             onIssueStart = {},
@@ -1377,6 +1391,7 @@ private fun IssueDetailNoConnectionPreview() {
             onBack = {},
             onRetry = {},
             onEdit = {},
+            onShare = {},
             onUpdateComment = {},
             onSendComment = {},
             onIssueStart = {},
@@ -1408,6 +1423,7 @@ private fun IssueDetailLoadedLargeFontScalePreview() {
                 onBack = {},
                 onRetry = {},
                 onEdit = {},
+                onShare = {},
                 onUpdateComment = {},
                 onSendComment = {},
                 onIssueStart = {},

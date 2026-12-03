@@ -25,7 +25,7 @@ name those resources with an `_illustration` suffix. `TruckTrack > UseTruckTrack
 enforces this in Detekt, while leaving photography such as the sign-in hero alone.
 This includes illustrations used by only one feature.
 
-Key icons: `Person`, `Build`, `AccountCircle`, `Add`, `Back`, `CheckCircle`, `RadioButtonUnchecked`, `ArrowUpward`, `ArrowDownward`, `Remove`, `Truck` (custom), `Trailer` (custom), `Checklist`, `Search`, `MoreVert`, `Send`, `ChatBubbleOutline`, `Info`, `Language`, `Error`, `NoConnection`.
+Key icons: `Person`, `Build`, `AccountCircle`, `Add`, `Back`, `CheckCircle`, `RadioButtonUnchecked`, `ArrowUpward`, `ArrowDownward`, `Remove`, `Truck` (custom), `Trailer` (custom), `Checklist`, `Search`, `MoreVert`, `Send`, `Share`, `ChatBubbleOutline`, `Info`, `Language`, `Error`, `NoConnection`.
 
 ## Components
 
@@ -59,6 +59,12 @@ Key icons: `Person`, `Build`, `AccountCircle`, `Add`, `Back`, `CheckCircle`, `Ra
 `Clipboard.setText(String)` writes plain text through Compose's suspend `Clipboard.setClipEntry` API,
 with native `ClipEntry` construction for Android and iOS. Use it with `LocalClipboard.current` in a
 composition-scoped coroutine rather than the deprecated `LocalClipboardManager`.
+
+## Sharing
+
+`rememberTextSharer()` returns a `(String) -> Unit` that opens the native share sheet with plain
+text — an `ACTION_SEND` chooser on Android, a `UIActivityViewController` presented from
+`LocalUIViewController` on iOS (anchored to the screen centre for iPad popovers).
 
 ## Modifiers
 

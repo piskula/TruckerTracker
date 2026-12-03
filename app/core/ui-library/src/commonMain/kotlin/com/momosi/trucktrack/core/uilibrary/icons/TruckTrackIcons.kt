@@ -37,6 +37,7 @@ import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.WifiOff
 import com.momosi.trucktrack.core.uilibrary.icons.vectors.Stat2VectorIcon
 import com.momosi.trucktrack.core.uilibrary.icons.vectors.TrailerVectorIcon
@@ -60,6 +61,7 @@ data object TruckTrackIcons {
     val AccountCircle = Icons.Rounded.AccountCircle
     val Person = Icons.Rounded.Person
     val Edit = Icons.Rounded.Edit
+    val Share = Icons.Rounded.Share
     val EmojiPeople = Icons.Rounded.EmojiPeople
     val AssignmentInd = Icons.Filled.AssignmentInd
     val PersonOutline = Icons.Outlined.PersonOutline

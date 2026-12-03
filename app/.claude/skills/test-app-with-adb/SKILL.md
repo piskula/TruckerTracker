@@ -83,7 +83,7 @@ that uses them gets the tag for free — don't re-tag these per screen.
 `_MyCompleted` / `_Open` / `_All`, `issue_card_<issueId>`, `issues_create_fab`,
 `issues_retry_button`
 
-**Issue Detail:** `toolbar_back_button`, `issue_detail_retry_button`,
+**Issue Detail:** `toolbar_back_button`, `issue_detail_share_button`, `issue_detail_retry_button`,
 `issue_detail_comment_field`, `issue_detail_send_comment_button`, `issue_detail_photo_<index>`,
 `issue_detail_add_photo_button`, `issue_detail_reassign_button`,
 `issue_detail_start_working_button`, `issue_detail_resolve_button`, plus

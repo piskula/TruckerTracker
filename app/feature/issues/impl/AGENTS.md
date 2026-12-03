@@ -45,7 +45,7 @@ found issue opens its detail exactly like a list row does.
 
 | File | Description |
 |------|-------------|
-| `IssueDetailScreen.kt` | Shows full issue: status, priority, description, history, photos, action buttons |
+| `IssueDetailScreen.kt` | Shows full issue: status, priority, description, history, photos, action buttons. The toolbar's Share button (every role, every load state) shares `issueAppLinkUrl(issueId)` from `:core:app-links` through `rememberTextSharer()` |
 | `IssueDetailSkeleton.kt` | Shimmer skeleton mirroring the loaded layout (people strip, header, history, photos), shown while `content` is `Loading` |
 | `IssueDetailViewModel.kt` | Loads issue + history + attachments, handles status transitions |
 | `IssueDetailState.kt` | Sealed state with loading/error/content variants; `IssueDetailContent.Error` carries a `FailureReason` so the screen's `ErrorState` can tell "no internet connection" apart from other failures |
@@ -112,6 +112,7 @@ Standalone composable to display a single attachment full-screen.
 - `:core:user` — `AuthManager`, `UserRepository`, `UserRole`
 - `:core:vehicle` — `VehicleRepository`, `Vehicle`, `VehicleType`
 - `:core:checklist` — `ChecklistRepository.status`, which drives the Checklist button
+- `:core:app-links` — `issueAppLinkUrl`, the link the issue detail Share button sends
 - `:core:navigation` — `Navigator`
 - `:core:ui-library` — all UI components
 - `:core:common` — `Logger`, `DispatcherProvider`

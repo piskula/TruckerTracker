@@ -41,7 +41,7 @@ internal class AppLinksManagerImpl(private val authManager: AuthManager) : AppLi
         if (parsed.user != null || parsed.password != null) return null
         val path = parsed.encodedPath.removePrefix("/").removeSuffix("/").split('/')
         return when (parsed.host.lowercase()) {
-            "transroute.org" -> when (path.firstOrNull()) {
+            APP_LINK_HOST -> when (path.firstOrNull()) {
                 "checklist" -> AppLinkAction.Checklist.takeIf { path.size == 1 }
 
                 "issue" -> {
