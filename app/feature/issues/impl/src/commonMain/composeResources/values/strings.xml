@@ -77,6 +77,8 @@
     <string name="create_issue_submit">Submit Issue</string>
     <string name="create_issue_add_photos">Add photos</string>
     <string name="create_issue_camera_or_gallery">From camera or gallery</string>
+    <string name="photo_source_take_photo">Take photo</string>
+    <string name="photo_source_choose_from_gallery">Choose from gallery</string>
     <string name="create_issue_error_submission_failed">We couldn\'t submit your issue. Please try again.</string>
 
     <string name="issue_priority_high_hint">Blocks operation, immediate attention needed</string>

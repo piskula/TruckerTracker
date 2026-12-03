@@ -22,6 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +51,7 @@ import com.momosi.trucktrack.core.vehicle.model.Vehicle
 import com.momosi.trucktrack.core.vehicle.model.VehicleType
 import com.momosi.trucktrack.feature.issues.impl.Card
 import com.momosi.trucktrack.feature.issues.impl.InputField
+import com.momosi.trucktrack.feature.issues.impl.PhotoSourceSheet
 import com.momosi.trucktrack.feature.issues.impl.PrioritySelector
 import com.momosi.trucktrack.feature.issues.impl.SubmitStatus
 import com.momosi.trucktrack.feature.issues.impl.navigation.PhotoSource
@@ -67,6 +71,7 @@ import com.momosi.trucktrack.feature.issues.impl.resources.issue_error_title_req
 import com.momosi.trucktrack.feature.issues.impl.resources.issue_error_vehicle_required
 import io.github.vinceglb.filekit.dialogs.FileKitMode
 import io.github.vinceglb.filekit.dialogs.FileKitType
+import io.github.vinceglb.filekit.dialogs.compose.rememberCameraPickerLauncher
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -112,6 +117,25 @@ private fun CreateIssueContent(
         onError = { onAction(CreateIssueAction.PhotoPickerFailed(it)) },
         onResult = { files -> if (!files.isNullOrEmpty()) onAction(CreateIssueAction.AddPhotos(files)) },
     )
+    val cameraLauncher = rememberCameraPickerLauncher(
+        onError = { onAction(CreateIssueAction.PhotoPickerFailed(it)) },
+        onResult = { file -> file?.let { onAction(CreateIssueAction.AddPhotos(listOf(it))) } },
+    )
+    var showPhotoSourceSheet by rememberSaveable { mutableStateOf(false) }
+
+    if (showPhotoSourceSheet) {
+        PhotoSourceSheet(
+            onTakePhoto = {
+                showPhotoSourceSheet = false
+                cameraLauncher.launch()
+            },
+            onChooseFromGallery = {
+                showPhotoSourceSheet = false
+                photoPickerLauncher.launch()
+            },
+            onDismiss = { showPhotoSourceSheet = false },
+        )
+    }
 
     Column(modifier = modifier.fillMaxSize().background(AppTheme.colors.surfaceContainer)) {
         Toolbar(title = stringResource(Res.string.create_issue_title), onBack = onBack)
@@ -176,7 +200,7 @@ private fun CreateIssueContent(
 
             Card(title = stringResource(Res.string.create_issue_photos)) {
                 PhotoUploadArea(
-                    onClick = { photoPickerLauncher.launch() },
+                    onClick = { showPhotoSourceSheet = true },
                 )
                 if (state.photos.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(10.dp))

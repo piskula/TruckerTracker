@@ -53,9 +53,11 @@ as required by AGP. The client Gradle wrapper is updated independently.
 Android Lint uses an explicit JDK 25 toolchain in the Android shell and KMP library convention.
 This matches the client compilation target even when the composite build's Gradle daemon uses JDK 21.
 
-Photo picking and saving use FileKit's `filekit-dialogs-compose` API. The Android shell registers
-FileKit with its activity for suspend save dialogs; picker and file I/O failures use the existing
-error reporter. iOS native dependencies (Firebase, DeviceKit) are Swift packages pinned in
+Photo picking, camera capture and saving use FileKit's `filekit-dialogs-compose` API. The Android shell registers
+FileKit with its activity for suspend save dialogs; picker, camera and file I/O failures use the existing
+error reporter. The camera opens the system camera app on Android through FileKit's bundled FileProvider,
+so the app does not declare the `CAMERA` permission; keep it out of the merged manifest, because declaring
+it forces a runtime request. iOS requires `NSCameraUsageDescription` in `Info.plist`. iOS native dependencies (Firebase, DeviceKit) are Swift packages pinned in
 `ios/iosApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`; update them in
 Xcode (File → Packages → Update to Latest Package Versions) and commit the new `Package.resolved`.
 

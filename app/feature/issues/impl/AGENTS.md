@@ -89,6 +89,7 @@ opens.
 |------|-------------|
 | `SubmitStatus.kt` | `SubmitStatus` state definition, shared by create and edit |
 | `IssueFormFields.kt` | `Card`, `InputField`, `PrioritySelector`. The vehicle picker (`VehicleSelector`, `VehiclesContent`, `toVehiclesContent()`) lives in `:core:ui-library`'s `vehicle` package because the checklist feature uses it too |
+| `PhotoSourceSheet.kt` | `BottomSheet` offering "Take photo" or "Choose from gallery", shown by the create and detail screens' add-photo buttons. The screens own FileKit's `rememberCameraPickerLauncher` and `rememberFilePickerLauncher`; both deliver a `PlatformFile` through the existing photo actions, and cancellation or a denied camera permission returns `null` and is ignored |
 
 ### Full Screen Photo (`FullScreenPhoto.kt`)
 
