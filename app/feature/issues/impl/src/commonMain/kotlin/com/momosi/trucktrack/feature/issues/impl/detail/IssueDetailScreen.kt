@@ -90,6 +90,7 @@ import com.momosi.trucktrack.core.uilibrary.theme.AppTheme
 import com.momosi.trucktrack.core.uilibrary.theme.Shapes
 import com.momosi.trucktrack.core.uilibrary.theme.TruckTrackTheme
 import com.momosi.trucktrack.core.vehicle.model.VehicleType
+import com.momosi.trucktrack.feature.issues.impl.PhotoSourceSheet
 import com.momosi.trucktrack.feature.issues.impl.detail.startworking.StartWorkingSheet
 import com.momosi.trucktrack.feature.issues.impl.resources.Res
 import com.momosi.trucktrack.feature.issues.impl.resources.issue_detail_assigned
@@ -147,6 +148,7 @@ import com.momosi.trucktrack.feature.issues.impl.resources.vehicle_system_tarp
 import com.momosi.trucktrack.feature.issues.impl.resources.vehicle_system_tires
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.dialogs.FileKitType
+import io.github.vinceglb.filekit.dialogs.compose.rememberCameraPickerLauncher
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
@@ -383,6 +385,25 @@ private fun LoadedContent(
         onError = onPhotoPickerError,
         onResult = { file -> file?.let { onUploadPhoto(it) } },
     )
+    val cameraLauncher = rememberCameraPickerLauncher(
+        onError = onPhotoPickerError,
+        onResult = { file -> file?.let { onUploadPhoto(it) } },
+    )
+    var showPhotoSourceSheet by rememberSaveable { mutableStateOf(false) }
+
+    if (showPhotoSourceSheet) {
+        PhotoSourceSheet(
+            onTakePhoto = {
+                showPhotoSourceSheet = false
+                cameraLauncher.launch()
+            },
+            onChooseFromGallery = {
+                showPhotoSourceSheet = false
+                photoPickerLauncher.launch()
+            },
+            onDismiss = { showPhotoSourceSheet = false },
+        )
+    }
 
     Column(modifier = modifier.fillMaxSize()) {
         PeopleStrip(reportedByName = issue.reportedByName, assignedToName = issue.assignedToName)
@@ -415,7 +436,7 @@ private fun LoadedContent(
                     deletingPhotoIds = deletingPhotoIds,
                     onPhotoClick = onPhotoClick,
                     onPhotoDeleteClick = onPhotoDeleteClick,
-                    onAddPhoto = { photoPickerLauncher.launch() },
+                    onAddPhoto = { showPhotoSourceSheet = true },
                 )
             }
             item {

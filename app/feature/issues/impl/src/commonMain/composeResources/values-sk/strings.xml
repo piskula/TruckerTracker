@@ -77,6 +77,8 @@
     <string name="create_issue_submit">Odoslať hlásenie</string>
     <string name="create_issue_add_photos">Pridať fotografie</string>
     <string name="create_issue_camera_or_gallery">Z fotoaparátu alebo galérie</string>
+    <string name="photo_source_take_photo">Odfotiť</string>
+    <string name="photo_source_choose_from_gallery">Vybrať z galérie</string>
     <string name="create_issue_error_submission_failed">Nepodarilo sa odoslať nahlásenie. Skúste to prosím znova.</string>
 
     <string name="issue_priority_high_hint">Blokuje prevádzku, treba riešiť ihneď</string>

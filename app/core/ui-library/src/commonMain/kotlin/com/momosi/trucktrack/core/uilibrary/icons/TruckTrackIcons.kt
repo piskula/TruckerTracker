@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Search
@@ -64,6 +65,7 @@ data object TruckTrackIcons {
     val AssignmentInd = Icons.Filled.AssignmentInd
     val PersonOutline = Icons.Outlined.PersonOutline
     val PhotoCamera = Icons.Rounded.PhotoCamera
+    val PhotoLibrary = Icons.Rounded.PhotoLibrary
     val AddPhoto = Icons.Rounded.AddPhotoAlternate
     val Build = Icons.Rounded.Build
     val CheckCircle = Icons.Rounded.CheckCircle
