@@ -112,7 +112,7 @@ jobs:
 
     build-ios:
         needs: [ prepare ]
-        runs-on: macos-15
+        runs-on: xcode-27
         outputs:
             signed: ${{ steps.check-secrets.outputs.configured }}
             app-store: ${{ steps.check-secrets.outputs.app-store }}
@@ -158,20 +158,6 @@ jobs:
                     ASC_KEY_B64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
                     ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
                     ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-
-            -   name: Cache CocoaPods
-                if: steps.check-secrets.outputs.configured == 'true'
-                uses: actions/cache@v6
-                with:
-                    path: |
-                        app/app/ios/Pods
-                        ~/Library/Caches/CocoaPods
-                    key: cocoapods-${{ hashFiles('app/app/ios/Podfile') }}
-
-            -   name: Install CocoaPods dependencies
-                if: steps.check-secrets.outputs.configured == 'true'
-                working-directory: app/app/ios
-                run: pod install
 
             -   name: Import signing certificate and provisioning profiles
                 if: steps.check-secrets.outputs.configured == 'true'
@@ -462,7 +448,7 @@ jobs:
     upload-testflight:
         needs: [ prepare, build-ios, publish-release ]
         if: needs.build-ios.outputs.signed == 'true' && needs.build-ios.outputs.app-store == 'true'
-        runs-on: macos-15
+        runs-on: xcode-27
         env:
             VERSION_NAME: ${{ needs.prepare.outputs.version-name }}
 

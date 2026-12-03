@@ -21,7 +21,7 @@ class ArchiveIosAppTest(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
         self.symbol = self.root / "archives/iosApp-staging.xcarchive/dSYMs/iosApp.app.dSYM/Contents/Resources/DWARF/iosApp"
-        uploader = self.root / "app/app/ios/Pods/FirebaseCrashlytics/upload-symbols"
+        uploader = self.root / "archives/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols"
         uploader.parent.mkdir(parents=True)
         uploader.write_text("printf '%s\\n' \"$@\" > uploaded\nexit \"${UPLOAD_EXIT:-0}\"\n")
         uploader.chmod(0o755)

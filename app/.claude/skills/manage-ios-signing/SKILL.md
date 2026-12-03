@@ -53,7 +53,7 @@ Adding a tester only touches the two profile secrets. You do **not** need to reg
      -subj "/emailAddress=you@example.com/CN=Your Name/C=XX"
    ```
 2. Apple Developer portal → **Certificates → +** → **Apple Distribution** → upload the `.csr` → download the resulting `.cer`.
-3. Convert and bundle into a `.p12` — **this is the step that broke twice.** OpenSSL 3.x (this machine has 3.2.1) defaults to AES-256/SHA-256 PKCS12 encryption, which macOS's Keychain Services `security import` (used in CI, `macos-15` runners) **cannot parse** — it fails with the cryptic `Cannot parse a NULL or zero-length data`, even though the file decodes byte-for-byte correctly from the GitHub secret. You must force the legacy RC2/3DES + SHA1 format explicitly:
+3. Convert and bundle into a `.p12` — **this is the step that broke twice.** OpenSSL 3.x (this machine has 3.2.1) defaults to AES-256/SHA-256 PKCS12 encryption, which macOS's Keychain Services `security import` (used by CI's iOS signing step) **cannot parse** — it fails with the cryptic `Cannot parse a NULL or zero-length data`, even though the file decodes byte-for-byte correctly from the GitHub secret. You must force the legacy RC2/3DES + SHA1 format explicitly:
    ```bash
    openssl x509 -inform DER -in distribution.cer -out distribution.pem
 

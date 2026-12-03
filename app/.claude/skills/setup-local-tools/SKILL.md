@@ -142,8 +142,8 @@ and `release-app.yml`, both at the repo root). A fresh local checkout has neithe
 Each build variant is its own Firebase app (see `app/README.md` → "Build variants"): the default `staging` flavor / `APP_ENVIRONMENT=staging` needs the `com.momosi.trucktrack.staging` apps, prod needs `com.momosi.trucktrack`. For Android, put a per-flavor file at `app/app/android/src/<flavor>/google-services.json` or a single root file containing both clients.
 
 This is a one-time step per machine — the files don't change unless the Firebase project
-reconfigures. iOS additionally needs `pod install` run from `app/app/ios` (CocoaPods) before opening
-`iosApp.xcworkspace` — see the `manage-ios-signing` skill for the rest of the iOS build setup.
+reconfigures. For iOS, open `app/app/ios/iosApp.xcodeproj` in Xcode, which fetches the Swift
+packages itself — see the `manage-ios-signing` skill for the rest of the iOS build setup.
 
 ## Gotchas worth knowing
 

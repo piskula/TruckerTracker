@@ -11,7 +11,6 @@ object IosPushEvents {
     internal val messages = MutableSharedFlow<Map<String, String>>(extraBufferCapacity = MESSAGE_BUFFER)
 
     var deviceName: String? = null
-    var notificationSettingsUrl: String? = null
 
     fun onFirebaseInstallationIdReceived(firebaseInstallationId: String) {
         latestFirebaseInstallationId.value = firebaseInstallationId

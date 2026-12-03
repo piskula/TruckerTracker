@@ -10,12 +10,6 @@ object IosPushBridge {
             IosPushEvents.deviceName = value
         }
 
-    var notificationSettingsUrl: String?
-        get() = IosPushEvents.notificationSettingsUrl
-        set(value) {
-            IosPushEvents.notificationSettingsUrl = value
-        }
-
     fun onFirebaseInstallationIdReceived(firebaseInstallationId: String) {
         IosPushEvents.onFirebaseInstallationIdReceived(firebaseInstallationId)
     }

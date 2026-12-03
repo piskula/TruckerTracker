@@ -66,8 +66,10 @@ runs:
                     VERSION_ARGS+=(MARKETING_VERSION="$MARKETING_VERSION_INPUT")
                 fi
                 xcodebuild archive \
-                    -workspace app/app/ios/iosApp.xcworkspace \
+                    -project app/app/ios/iosApp.xcodeproj \
                     -scheme iosApp \
+                    -onlyUsePackageVersionsFromResolvedFile \
+                    -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages" \
                     -sdk iphoneos \
                     -configuration "$CONFIGURATION" \
                     -archivePath "$RUNNER_TEMP/iosApp-$APP_ENVIRONMENT.xcarchive" \
@@ -76,7 +78,7 @@ runs:
                     CODE_SIGN_STYLE=Manual \
                     CODE_SIGN_IDENTITY="Apple Distribution" \
                     DEVELOPMENT_TEAM="$IOS_TEAM_ID" \
-                    PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
+                    TT_PROVISIONING_PROFILE="$PROFILE_NAME" \
                     CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
                     DEBUG_INFORMATION_FORMAT=dwarf-with-dsym \
                     "${VERSION_ARGS[@]}"
@@ -141,7 +143,7 @@ runs:
                     echo "::error::The archived app dSYM is missing or empty; cannot upload Crashlytics symbols."
                     exit 1
                 fi
-                app/app/ios/Pods/FirebaseCrashlytics/upload-symbols \
+                "$RUNNER_TEMP/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols" \
                     -gsp app/app/ios/iosApp/GoogleService-Info.plist \
                     -p ios \
                     "$DSYM_PATH"
