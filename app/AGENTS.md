@@ -37,6 +37,8 @@ addressed from the *repo* root via the composite build.
   Koin singleton `AppLinksManager` backed by internal `AppLinksManagerImpl`, with `AuthManager`
   from `core:user` and logging from `core:common`.
   Signed-out links are ignored; navigation mapping stays in the app-layer consumer.
+  `issueAppLinkUrl(issueId)` builds the shareable `https://transroute.org/issue/{id}` link that the
+  same parser accepts; the issue detail toolbar's Share button sends it to the system share sheet.
 
 Every module has its own `AGENTS.md` describing its responsibilities and public API — read it before
 changing that module, and record module-specific rules there rather than here.

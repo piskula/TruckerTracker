@@ -21,6 +21,7 @@ kotlin {
             implementation(projects.core.issue)
             implementation(projects.core.vehicle)
             implementation(projects.core.checklist)
+            implementation(projects.core.appLinks)
             implementation(libs.kotlinx.collections.immutable)
             implementation(libs.coil.compose)
             implementation(libs.filekit.dialogs.compose)

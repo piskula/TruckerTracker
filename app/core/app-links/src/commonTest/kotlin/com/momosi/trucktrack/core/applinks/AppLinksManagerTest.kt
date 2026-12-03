@@ -22,6 +22,12 @@ class AppLinksManagerTest {
     private val appLinks: AppLinksManager = AppLinksManagerImpl(authManager)
 
     @Test
+    fun issueAppLinkUrlOpensTheSameIssue() = runTest {
+        assertTrue(appLinks.openUrl(issueAppLinkUrl(42)))
+        assertEquals(AppLinkAction.Issue(42), appLinks.actions.first())
+    }
+
+    @Test
     fun acceptsIssueLinksWithOptionalTrailingSlashQueryAndFragment() = runTest {
         listOf(
             "https://transroute.org/issue/5",
