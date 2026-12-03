@@ -231,6 +231,8 @@ private fun IssuesScreenContent(
                         expanded = isListAtTop,
                         onClick = onNavigateToChecklist,
                         modifier = Modifier.testTag("issues_checklist_button"),
+                        containerColor = AppTheme.colors.warning,
+                        contentColor = AppTheme.colors.onWarning,
                     )
                 }
                 FloatingActionButton(

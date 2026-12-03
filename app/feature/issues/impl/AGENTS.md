@@ -8,7 +8,7 @@ UI and logic for the issues feature. Screens: list, search, detail, create, edit
 
 | File | Description |
 |------|-------------|
-| `IssuesScreen.kt` | Top-level screen (while `IssuesState.isChecklistButtonVisible`, a `SmallExtendedFloatingActionButton` "Checklist" stacked above the `+` FAB opens `ChecklistNavKey`; labelled while the list is at the top, icon-only once scrolled) + `IssueList`, `LoadingContent` (shimmering skeleton list), `ErrorContent` (`ErrorState` fed with the paging refresh error mapped to a `FailureReason`), `EmptyContent` composables |
+| `IssuesScreen.kt` | Top-level screen (while `IssuesState.isChecklistButtonVisible`, a `SmallExtendedFloatingActionButton` "Checklist" using `warning`/`onWarning` colors stacked above the `+` FAB opens `ChecklistNavKey`; labelled while the list is at the top, icon-only once scrolled) + `IssueList`, `LoadingContent` (shimmering skeleton list), `ErrorContent` (`ErrorState` fed with the paging refresh error mapped to a `FailureReason`), `EmptyContent` composables |
 | `IssuesViewModel.kt` | Loads issues, handles filter selection and refresh. Derives the Checklist button from `ChecklistRepository.status` (`core:checklist`): shown when `Pending`, and for drivers when the status is `Unavailable`; hidden while `Unknown`, `NotRequired` or `Completed` |
 | `IssuesState.kt` | `IssuesState` (`userInfo`, `selectedFilter`, `isChecklistButtonVisible`) + `IssuesUserInfo`, `IssueFilter` |
 | `IssuesAction.kt` | `SelectFilter`, `Retry`, `Refresh` |

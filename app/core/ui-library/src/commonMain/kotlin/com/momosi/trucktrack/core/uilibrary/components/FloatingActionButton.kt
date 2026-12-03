@@ -7,6 +7,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -18,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
@@ -55,20 +58,22 @@ fun SmallExtendedFloatingActionButton(
     expanded: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    containerColor: Color = AppTheme.colors.primaryContainer,
+    contentColor: Color = AppTheme.colors.onPrimaryContainer,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .height(40.dp)
             .clip(SmallFabShape)
-            .background(AppTheme.colors.primaryContainer, SmallFabShape)
+            .background(containerColor, SmallFabShape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 8.dp),
     ) {
         Icon(
             imageVector = icon,
             contentDescription = if (expanded) null else text,
-            tint = AppTheme.colors.onPrimaryContainer,
+            tint = contentColor,
             modifier = Modifier.size(24.dp),
         )
         AnimatedVisibility(
@@ -79,7 +84,7 @@ fun SmallExtendedFloatingActionButton(
             Text(
                 text = text,
                 style = AppTheme.typography.labelLarge,
-                color = AppTheme.colors.onPrimaryContainer,
+                color = contentColor,
                 maxLines = 1,
                 modifier = Modifier.padding(start = 8.dp, end = 4.dp),
             )
@@ -110,5 +115,61 @@ private fun SmallExtendedFloatingActionButtonExpandedPreview() {
 private fun SmallExtendedFloatingActionButtonCollapsedPreview() {
     TruckTrackTheme {
         SmallExtendedFloatingActionButton(text = "Checklist", icon = TruckTrackIcons.Checklist, expanded = false, onClick = {})
+    }
+}
+
+@Preview
+@Composable
+private fun SmallExtendedFloatingActionButtonWarningPreview() {
+    TruckTrackTheme(isDarkTheme = false) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.background(AppTheme.colors.surface).padding(20.dp),
+        ) {
+            SmallExtendedFloatingActionButton(
+                text = "Checklist",
+                icon = TruckTrackIcons.Checklist,
+                expanded = true,
+                onClick = {},
+                containerColor = AppTheme.colors.warning,
+                contentColor = AppTheme.colors.onWarning,
+            )
+            SmallExtendedFloatingActionButton(
+                text = "Checklist",
+                icon = TruckTrackIcons.Checklist,
+                expanded = false,
+                onClick = {},
+                containerColor = AppTheme.colors.warning,
+                contentColor = AppTheme.colors.onWarning,
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun SmallExtendedFloatingActionButtonWarningDarkPreview() {
+    TruckTrackTheme(isDarkTheme = true) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.background(AppTheme.colors.surface).padding(20.dp),
+        ) {
+            SmallExtendedFloatingActionButton(
+                text = "Checklist",
+                icon = TruckTrackIcons.Checklist,
+                expanded = true,
+                onClick = {},
+                containerColor = AppTheme.colors.warning,
+                contentColor = AppTheme.colors.onWarning,
+            )
+            SmallExtendedFloatingActionButton(
+                text = "Checklist",
+                icon = TruckTrackIcons.Checklist,
+                expanded = false,
+                onClick = {},
+                containerColor = AppTheme.colors.warning,
+                contentColor = AppTheme.colors.onWarning,
+            )
+        }
     }
 }

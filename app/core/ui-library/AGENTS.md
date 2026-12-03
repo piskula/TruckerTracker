@@ -34,7 +34,7 @@ Key icons: `Person`, `Build`, `AccountCircle`, `Add`, `Back`, `CheckCircle`, `Ra
 | `Text` | Wraps `BasicText` with `AppTheme.typography` defaults |
 | `Icon` | Wraps `androidx.compose.foundation` icon |
 | `Button`, `IconButton`, `TopBarIconButton` | Styled buttons |
-| `FloatingActionButton`, `SmallExtendedFloatingActionButton` | Primary FAB; a 40 dp `primaryContainer` secondary FAB stacked above it that shows icon + label when `expanded` and collapses to the icon only (label becomes its content description) |
+| `FloatingActionButton`, `SmallExtendedFloatingActionButton` | Primary FAB; a 40 dp secondary FAB with configurable `containerColor`/`contentColor` (defaulting to `primaryContainer`/`onPrimaryContainer`) that shows icon + label when `expanded` and collapses to the icon only (label becomes its content description) |
 | `Chip`, `FilterChipRow` | Filter chips for list screens — `FilterChipRow` scrolls horizontally in a single line (`LazyRow`), always has a non-null `selectedItem` |
 | `DashboardTopBar` | Top bar with title + subtitle + actions slot. |
 | `Toolbar` | Standard back-arrow toolbar |
