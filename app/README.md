@@ -85,7 +85,8 @@ Xcode (File → Packages → Update to Latest Package Versions) and commit the n
 
 Android handles HTTPS links through a verified manifest intent filter and a `singleTask` activity,
 so links from other apps reuse the existing activity through `onNewIntent`; iOS uses the
-`applinks:transroute.org` Associated Domains entitlement and SwiftUI browsing-web activities.
+`applinks:transroute.org` Associated Domains entitlement and SwiftUI's `onOpenURL` callback.
+SwiftUI delivers Universal Links as URLs, not browsing-web activities through `onContinueUserActivity`.
 Both platform shells forward links to the same Koin-injected `AppLinksManager` singleton, whose implementation
 receives `AuthManager` and rejects signed-out URLs immediately. Android injects it directly;
 iOS calls the Kotlin `openIosAppLink` bridge. Issue links require positive numeric issue IDs;
@@ -127,8 +128,10 @@ unsupported until explicitly added to the parser.
 On Android, test a signed build by tapping a link or using
 `adb shell am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "https://transroute.org/issue/5"`.
 Inspect verification with `adb shell pm get-app-links <application-id>`. On iOS, test a
-properly provisioned device build by tapping a link in Notes or Messages. Cover cold and warm
-launches, signed-out links being ignored without replay after login, repeated links, and missing or forbidden
+properly provisioned device build by tapping a link in Notes or Messages. For a signed-in user,
+verify that an issue link opens that issue's detail with the app terminated, backgrounded, and
+already foregrounded, and that Back returns to the issues list. Also cover checklist links,
+signed-out links being ignored without replay after login, repeated links, and missing or forbidden
 issues. iOS Universal Links may remain in Safari for same-domain browsing or user preferences.
 
 ### Prerequisites
