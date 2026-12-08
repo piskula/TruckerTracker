@@ -358,10 +358,6 @@ or malformed URLs are rejected without changing navigation.
   out, another device takes over, or FCM reports the Firebase Installation ID as invalid. Generic
   notification text keeps this harmless. A Keycloak event listener (`LOGOUT`,
   `USER_SESSION_DELETED`) could cover it later without changing anything else.
-- Registrations created before the session-binding migration have a null `session_id`: it cannot
-  be reconstructed from their Firebase Installation IDs. They remain registered but cannot be
-  removed by session-scoped logout until the device registers again (next login or Profile toggle).
-  Identifier-only PATCH updates preserve the existing binding, including a legacy null binding.
 - Without back-channel delivery (see Setup), signing out leaves the device registered.
 
 ## App Store note
