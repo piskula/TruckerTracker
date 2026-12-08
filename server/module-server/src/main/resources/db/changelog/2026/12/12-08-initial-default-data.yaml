@@ -1,0 +1,405 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1796760000000-02
+      author: piskula
+      changes:
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AA214NM" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AA687KT" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB746FS" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB829FE" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA150EO" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA151EO" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA152EO" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA264EO" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA266EO" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA309FD" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA321ET" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA345FD" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA363FE" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA391FD" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA409FE" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AA985ZK" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA743ES" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA950EF" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA980EF" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AA800TN" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB662HI" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB208GV" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB857JJ" }
+              - column: { name: make, value: "Mercedes-Benz" }
+              - column: { name: model, value: "Actros" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB817JH" }
+              - column: { name: make, value: "Scania" }
+              - column: { name: model, value: "S-series" }
+              - column: { name: type, value: "TRUCK" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AA697YS" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AA659YS" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB528YI" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB367YI" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA318YH" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA665YH" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA826YI" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA270YH" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA658YH" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA448YJ" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA893YI" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA490YJ" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA551YJ" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA496YJ" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA519YJ" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA672YH" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA931YI" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA977YI" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "MA313YH" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AA407YI" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB101YI" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB813YS" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AC902YB" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+        - insert:
+            tableName: vehicle
+            columns:
+              - column: { name: license_plate, value: "AB918YI" }
+              - column: { name: make, value: "Kraker" }
+              - column: { name: model, value: "K-Force" }
+              - column: { name: type, value: "TRAILER" }
+
+  - changeSet:
+      id: 1796760000000-03
+      author: piskula
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO checklist_question (identifier, text, position, created_at_utc)
+              VALUES
+                ('OIL_1', '{"sk":"Kontrola hladiny oleja"}'::jsonb, 1, '2026-11-24 00:00:00'),
+                ('WHEELS_1', '{"sk":"Vizuálna kontrola pneumatík (poškodenie, opotrebenie)"}'::jsonb, 2, '2026-11-24 00:00:00'),
+                ('WHEELS_2', '{"sk":"Kontrola tlaku v pneumatikách"}'::jsonb, 3, '2026-11-24 00:00:00'),
+                ('WHEELS_3', '{"sk":"Kontrola dotiahnutia kolies"}'::jsonb, 4, '2026-11-24 00:00:00'),
+                ('LIGHTS_1', '{"sk":"Kontrola osvetlenia"}'::jsonb, 5, '2026-11-24 00:00:00'),
+                ('BODYWORK_1', '{"sk":"Vizuálna kontrola vozidla (škrabance, odreniny, schodíky, úniky kvapalín)"}'::jsonb, 6, '2026-11-24 00:00:00'),
+                ('LICENSE_1', '{"sk":"Kontrola dokladov (eurolicencia, osvedčenia, karty)"}'::jsonb, 7, '2026-11-24 00:00:00'),
+                ('TOLL_1', '{"sk":"Kontrola mýtnych jednotiek (umiestnenie a počet náprav)"}'::jsonb, 8, '2026-11-24 00:00:00')
